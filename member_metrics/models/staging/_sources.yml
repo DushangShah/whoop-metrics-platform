@@ -15,3 +15,5 @@ sources:
         description: "One row per participant per day from resting_heart_rate.json, as in the file (including 0.0 placeholders). Only 14 of 16 participants have this file."
       - name: raw_sleep_logs
         description: "One row per record in sleep.json, as in the file, including repeated logIds. Produced by spark_jobs/sleep_logs.py."
+      - name: raw_heart_rate
+        description: "One row per heart rate reading from heart_rate.json (about 21 million), as in the file, including 5,898 repeated timestamps. Produced by spark_jobs/heart_rate.py."

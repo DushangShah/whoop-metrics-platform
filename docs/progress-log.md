@@ -49,3 +49,8 @@
 - Inspected all 16 heart_rate.json files (21M readings) before writing the job: order, repeats, gaps, confidence, extreme values
 - Wrote spark_jobs/heart_rate.py (Parquet first, then checks on the written files) and loaded RAW_HEART_RATE with every reading kept
 - Learned: reconcile row counts against a published figure when one exists, and let tests check guesses about the data
+
+## 2026-11-29
+- Built daily_participant_summary: one row per participant per local day from heart rate, zone minutes, resting heart rate and sleep (wellness left out until its UTC times are aligned)
+- Added reconciliation tests so each source's totals in the summary match its staging table
+- Learned: a join can silently drop or duplicate rows, so every join needs a test that totals match

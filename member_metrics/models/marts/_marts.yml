@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: daily_participant_summary
+    description: "One row per participant per local calendar day, from heart rate, zone minutes, resting heart rate and sleep. Wellness is not included yet (UTC times, not yet aligned)."
+    columns:
+      - name: participant_day_key
+        description: "participant_id plus date. Must be unique."
+        data_tests:
+          - unique
+          - not_null
+      - name: participant_id
+        description: "Participant folder name, p01 to p16."
+        data_tests:
+          - not_null
+      - name: summary_date
+        description: "Local calendar date. For sleep this is the wake-up date."
+        data_tests:
+          - not_null
+      - name: hr_readings
+        description: "Heart rate readings that day (0 when none)."
+      - name: hr_coverage_vs_5s
+        description: "hr_readings / 17280. Can exceed 1 because some readings are 1 to 4 seconds apart. A density measure, not a percentage."
+      - name: zone_coverage_share
+        description: "Minutes recorded in zones / 1440 (from the zone minutes model)."
+      - name: resting_hr_bpm
+        description: "Resting heart rate. NULL on placeholder days or when the participant has no resting heart rate file."
