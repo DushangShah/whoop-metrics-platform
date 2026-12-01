@@ -61,3 +61,10 @@ Raw files are NOT stored in this repo. They live outside git and are linked at d
 - confidence takes the values 0 to 3 (1.2%, 27.7%, 39.5% and 31.6% of readings). Mean bpm by level: 84.6, 83.4, 76.2, 59.7. The meaning of the levels is not documented, so it is kept and not used to filter.
 - Timestamp range: 2019-11-01 00:00:02 to 2020-03-31 23:59:58.
 - 2026-11-21 (Spark check on the written Parquet): the 5,898 repeated (participant, time) pairs are exact copies. They never differ in bpm or in confidence. 10 readings are exactly 30 bpm, the minimum.
+
+## Daily summary findings (checked 2026-11-30 on daily_participant_summary)
+- 2,288 participant-days for 16 participants, 2019-11-01 to 2020-04-01 (the last day is a sleep date: sleep sits on the wake-up date).
+- Heart rate coverage (readings divided by 17,280, one reading every 5 seconds): none 107 days, under 0.25 96, 0.25 to 0.5 384, 0.5 to 0.75 1,647, 0.75 to 1 48, at or above 1 6. A typical day is at 50 to 75% of a perfect 5-second rhythm, so a fixed cut-off on this measure is not used.
+- 107 days have no heart rate: 104 of them have a resting heart rate row, 2 have zone minutes, 3 have a main sleep. 5 days have heart rate but no zone minutes. 303 days have heart rate but no main sleep.
+- Main sleeps per participant range from 8 (p12) to 150 (p01 and p06). p12 and p13 have no resting heart rate file. p13 has only 81 participant-days.
+- Median daily heart rate coverage by participant ranges from 0.34 (p12) to 0.68 (p08).

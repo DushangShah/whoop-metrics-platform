@@ -54,3 +54,8 @@
 - Built daily_participant_summary: one row per participant per local day from heart rate, zone minutes, resting heart rate and sleep (wellness left out until its UTC times are aligned)
 - Added reconciliation tests so each source's totals in the summary match its staging table
 - Learned: a join can silently drop or duplicate rows, so every join needs a test that totals match
+
+## 2026-11-30
+- Moved to a new Snowflake account and rebuilt everything from the repo (setup SQL with the key swapped in by a shell command, re-uploaded files, ran load scripts, rebuilt dbt). All six staging row counts matched the numbers recorded before the move
+- Checked the daily summary: totals reconcile (20,985,494 readings, 2,288 unique participant-days), dbt build 67 of 67 passing
+- Learned: a fixed benchmark can be wrong for the data (a typical day is 50 to 75% of a perfect 5-second rhythm), so look at the distribution before choosing a cut-off
