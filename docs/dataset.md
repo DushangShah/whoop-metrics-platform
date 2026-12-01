@@ -68,3 +68,4 @@ Raw files are NOT stored in this repo. They live outside git and are linked at d
 - 107 days have no heart rate: 104 of them have a resting heart rate row, 2 have zone minutes, 3 have a main sleep. 5 days have heart rate but no zone minutes. 303 days have heart rate but no main sleep.
 - Main sleeps per participant range from 8 (p12) to 150 (p01 and p06). p12 and p13 have no resting heart rate file. p13 has only 81 participant-days.
 - Median daily heart rate coverage by participant ranges from 0.34 (p12) to 0.68 (p08).
+- 2026-11-30: Of the 107 participant-days with no heart rate readings, 103 have a resting heart rate row that is a placeholder (0.0), 1 has a real resting heart rate value and 3 have no resting heart rate row. Of the 145 placeholder resting heart rate rows in total, 42 fall on days that do have heart rate readings, so a placeholder does not always mean nothing was recorded. The cause of the empty days is not documented.

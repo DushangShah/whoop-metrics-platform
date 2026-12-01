@@ -25,3 +25,26 @@ models:
         description: "Minutes recorded in zones / 1440 (from the zone minutes model)."
       - name: resting_hr_bpm
         description: "Resting heart rate. NULL on placeholder days or when the participant has no resting heart rate file."
+
+  - name: daily_participant_metrics
+    description: "Simplified daily load and readiness-style measures per participant per day. Proxies with placeholder weights, not WHOOP's formulas and not validated."
+    columns:
+      - name: participant_day_key
+        description: "participant_id plus date. Must be unique."
+        data_tests:
+          - unique
+          - not_null
+      - name: participant_id
+        description: "Participant folder name, p01 to p16."
+        data_tests:
+          - not_null
+      - name: summary_date
+        description: "Local calendar date. For sleep this is the wake-up date."
+        data_tests:
+          - not_null
+      - name: load_points
+        description: "1 x zone 1 + 2 x zone 2 + 3 x zone 3 minutes. Weights are our choice."
+      - name: is_load_day_usable
+        description: "True when zone coverage is at least the min_zone_coverage variable (default 0.8, our choice)."
+      - name: readiness_style_score
+        description: "50 is typical for this person. Based on resting heart rate and sleep versus the person's own previous 14 days. Weights are placeholders, not validated. NULL unless both baselines have at least 7 observations."

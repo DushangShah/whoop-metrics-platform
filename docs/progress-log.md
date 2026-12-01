@@ -59,3 +59,8 @@
 - Moved to a new Snowflake account and rebuilt everything from the repo (setup SQL with the key swapped in by a shell command, re-uploaded files, ran load scripts, rebuilt dbt). All six staging row counts matched the numbers recorded before the move
 - Checked the daily summary: totals reconcile (20,985,494 readings, 2,288 unique participant-days), dbt build 67 of 67 passing
 - Learned: a fixed benchmark can be wrong for the data (a typical day is 50 to 75% of a perfect 5-second rhythm), so look at the distribution before choosing a cut-off
+
+## 2026-11-30
+- Built daily_participant_metrics: weighted zone-minute load and a readiness-style score against each person's own previous 14 days (placeholder weights, not validated, wellness not used)
+- Added tests: row count matches the summary, score within 0 to 100, score only with both baselines, baseline window at most 14 days. dbt build: 76 of 76 passing
+- Learned: personal baselines fix the original guide's flaw of scoring absolute numbers
