@@ -1,5 +1,7 @@
 # Wearable Metrics Platform
 
+![checks](https://github.com/DushangShah/whoop-metrics-platform/actions/workflows/checks.yml/badge.svg)
+
 A data engineering project that turns raw smartwatch data from 16 people into tested daily metrics, using Snowflake, dbt and PySpark. It is built on the public PMData dataset.
 
 I built it to practise the parts of data engineering I think matter most: loading messy real data, keeping the raw layer untouched, cleaning it in versioned SQL, and proving with tests that nothing was lost or silently changed.
@@ -90,7 +92,7 @@ More detail is in `docs/dataset.md`, and `docs/progress-log.md` records the work
 - Wellness ratings are used only in the validation above, matched by date for morning reports. Participant locations were not checked, so that matching rests on an assumption.
 - The meaning of the heart rate `confidence` field, the sleep `infoCode` field and the heart rate zones is not documented in the dataset, so none of them is used for filtering.
 - The data volume is small. PySpark is used to flatten nested JSON and is designed to scale, but about 21 million rows could be handled without it.
-- There is no automated pipeline schedule or CI yet.
+- GitHub Actions runs a secret scan, a Python syntax check and `dbt parse` on every push. It does not run the dbt tests, because those need a live Snowflake connection, and there is no pipeline schedule.
 
 ## Run it yourself
 
@@ -132,4 +134,6 @@ spark_jobs/      PySpark jobs that flatten the nested JSON into Parquet
 snowflake/       account setup and raw table load scripts
 member_metrics/  the dbt project (staging and marts models, tests)
 docs/            dataset notes, decisions and a progress log
+results/         CSV snapshot of the final tables, so results can be seen without Snowflake
+.github/         GitHub Actions checks (no Snowflake account needed)
 ```
