@@ -74,3 +74,10 @@ Raw files are NOT stored in this repo. They live outside git and are linked at d
 - 2,288 participant-days. 1,725 have usable load (zone coverage at least 0.8, an adjustable choice) and 1,432 have a readiness-style score, from 14 participants. p12 and p13 have none because they have no resting heart rate file.
 - readiness_style_score runs from 5 to 94.4 with a median of 51.1 and no values at the 0 or 100 limits. A median near 50 follows from the design (each score is a deviation from the person's own baseline). The weights are placeholders and the score is not validated.
 - Median daily load_points per participant ranges from 17 (p16) to 288 (p10). Load is only comparable within one person. The cause of the spread is not investigated.
+
+## Readiness validation findings (checked 2026-12-01)
+- Wellness reports (1,747) cluster in the morning: 80.4% fall in UTC hours 05 to 12, 28.4% in hour 08, and 3.8% in hours 21 to 03. Participant locations were not checked.
+- Using morning reports only (UTC hours 4 to 12), matched by date, 12 participants have at least 20 matched days (935 days in total). The Spearman correlation between readiness_style_score and self-reported readiness has a median of 0.106, positive for 11 of 12 participants, with values from -0.054 to 0.47. Only p02 and p08 exceed what chance alone would produce for their number of days.
+- Resting heart rate versus baseline has a median correlation of -0.115 (negative for 9 of 12, the expected direction). Sleep minutes versus baseline has a median of 0.064 (positive for 8 of 12).
+- p03 and p16 have readiness scores but fewer than 20 matched morning reports. The cause was not investigated.
+- The score weights were not changed after seeing these results.

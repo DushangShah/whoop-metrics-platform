@@ -64,3 +64,9 @@
 - Built daily_participant_metrics: weighted zone-minute load and a readiness-style score against each person's own previous 14 days (placeholder weights, not validated, wellness not used)
 - Added tests: row count matches the summary, score within 0 to 100, score only with both baselines, baseline window at most 14 days. dbt build: 76 of 76 passing
 - Learned: personal baselines fix the original guide's flaw of scoring absolute numbers
+
+## 2026-12-01
+- Added readiness_validation_by_participant (within-person Spearman correlation against self-reported morning readiness), with tests. dbt build: 80 of 80 passing
+- Result: weak but mostly consistent positive link (median 0.106, 11 of 12 positive). Weights were not retuned on these results
+- Updated the README with the validation and corrected its limitations and counts
+- Learned: report a weak result as it is, and do not tune a score on the data you test it with

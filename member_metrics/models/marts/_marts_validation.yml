@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: readiness_validation_by_participant
+    description: "Within-person Spearman correlation between readiness_style_score and the participant's own self-reported readiness on the same date (morning reports only). Exploratory: the score weights are placeholders."
+    columns:
+      - name: participant_id
+        description: "Participant folder name."
+        data_tests:
+          - unique
+          - not_null
+      - name: matched_days
+        description: "Days with both a readiness-style score and a morning self-reported readiness. At least 20."
+      - name: spearman_score_vs_self
+        description: "Rank correlation of the score with self-reported readiness. Positive means they move together."
+      - name: spearman_rhr_dev_vs_self
+        description: "Rank correlation of resting heart rate versus baseline with self-reported readiness. Negative would be the expected direction."
+      - name: spearman_sleep_dev_vs_self
+        description: "Rank correlation of sleep minutes versus baseline with self-reported readiness. Positive would be the expected direction."

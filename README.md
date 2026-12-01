@@ -15,10 +15,10 @@ PMData files (CSV and nested JSON)
   -> COPY INTO raw tables (values kept as loaded)        snowflake/
   -> dbt staging models: types, repeats, flags           member_metrics/models/staging/
   -> dbt marts: daily summary and daily metrics          member_metrics/models/marts/
-  -> 68 dbt data tests run on every build                member_metrics/tests/
+  -> 71 dbt data tests run on every build                member_metrics/tests/
 ```
 
-A full `dbt build` (8 models and 68 data tests) takes about 12 seconds on an X-Small warehouse.
+A full `dbt build` (9 models and 71 data tests) takes under 20 seconds on an X-Small warehouse.
 
 ## The data
 
@@ -47,12 +47,30 @@ PMData (Thambawita et al., "PMData: A Sports Logging Dataset", ACM MMSys 2020), 
 
 `daily_participant_summary` has one row per participant per local day (2,288 rows) from heart rate, zone minutes, resting heart rate and sleep. Reconciliation tests check that the totals from each source match its staging table.
 
-`daily_participant_metrics` adds two simplified measures. They are proxies I designed, not WHOOP's or Fitbit's formulas, and they are not validated:
+`daily_participant_metrics` adds two simplified measures. They are proxies I designed, not WHOOP's or Fitbit's formulas, and the score has had only the exploratory check described under Validation:
 
 - **`load_points`** is weighted zone minutes: 1 x zone 1 + 2 x zone 2 + 3 x zone 3. The weights are my choice and I have not checked what the zones mean.
 - **`readiness_style_score`** compares a day's resting heart rate and sleep with the same person's previous 14 days (at least 7 observations needed). 50 means typical for that person. The weights (-4 per bpm of resting heart rate above baseline, +6 per extra hour of sleep above baseline) are placeholders.
 
 Results: 1,725 days have usable load (zone coverage of at least 0.8, an adjustable choice) and 1,432 days from 14 participants have a readiness-style score. The scores run from 5 to 94.4 with a median of 51.1 and none hit the 0 or 100 limits. A median near 50 is expected from the design, because each score is a deviation from the person's own baseline. It says nothing about whether the score is meaningful.
+
+## Validation against self-reported readiness
+
+The wellness data holds each participant's own morning readiness rating, so I compared it with `readiness_style_score` on the same date. This is exploratory: the weights were chosen before looking at this comparison and have not been tuned on it.
+
+Method: morning reports only (UTC hours 4 to 12, about 81% of reports), matched on the report date, one Spearman rank correlation per participant, at least 20 matched days each. Participant locations were not checked, so the hour window is an assumption.
+
+Result for 12 participants and 935 matched days:
+
+| | Median correlation | Participants in the expected direction |
+|---|---|---|
+| Score vs self-reported readiness | 0.106 | 11 of 12 positive |
+| Resting heart rate vs own baseline (higher should mean lower readiness) | -0.115 | 9 of 12 negative |
+| Sleep minutes vs own baseline (more should mean higher readiness) | 0.064 | 8 of 12 positive |
+
+Individual score correlations run from -0.054 to 0.47. Only p02 (31 matched days) and p08 (81) clearly exceed what chance alone would produce for their number of days, and that check treats days as independent, which they are not.
+
+What this means: a weak but mostly consistent positive link, carried more by resting heart rate than by sleep duration. It is not strong evidence that the score is useful. Changing the weights now to fit these results would overstate how well the score works, so they were left as they are. p03 and p16 have scores but fewer than 20 matched morning reports, and p12 and p13 have no score.
 
 ## Things the tests and checks found
 
@@ -67,9 +85,9 @@ More detail is in `docs/dataset.md`, and `docs/progress-log.md` records the work
 ## Limitations
 
 - Only 16 participants, so nothing here is a general finding. It is a demonstration of method.
-- The readiness-style score and load points use placeholder weights and are not validated. This dataset has no heart rate variability, so the score uses only resting heart rate and sleep.
+- The readiness-style score and load points use placeholder weights. The score's only check is the weak exploratory comparison above, and load points have not been checked against anything. This dataset has no heart rate variability, so the score uses only resting heart rate and sleep.
 - Load points are only comparable within one person: median daily load ranges from 17 to 288 across participants, and I have not investigated why.
-- The wellness data is not yet used, because its UTC times are not aligned with the local dates.
+- Wellness ratings are used only in the validation above, matched by date for morning reports. Participant locations were not checked, so that matching rests on an assumption.
 - The meaning of the heart rate `confidence` field, the sleep `infoCode` field and the heart rate zones is not documented in the dataset, so none of them is used for filtering.
 - The data volume is small. PySpark is used to flatten nested JSON and is designed to scale, but about 21 million rows could be handled without it.
 - There is no automated pipeline schedule or CI yet.
