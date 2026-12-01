@@ -1,0 +1,45 @@
+name: checks
+
+# Runs on every push to main and on pull requests.
+# It needs no Snowflake account: it only checks that the project is well formed and nothing secret is committed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: No private keys in the repository
+        run: |
+          if git ls-files | grep -E '\.(p8|pem)$'; then
+            echo "A key file is committed."
+            exit 1
+          fi
+          if git grep -n "BEGIN PRIVATE KEY" -- . ':!.github'; then
+            echo "Private key text is committed."
+            exit 1
+          fi
+
+      - name: Python scripts compile
+        run: python -m compileall -q ingestion spark_jobs
+
+      - name: Install dbt
+        run: pip install "dbt-core==1.12.6" "dbt-snowflake==1.12.4"
+
+      - name: Parse the dbt project (no Snowflake connection)
+        working-directory: member_metrics
+        env:
+          SNOWFLAKE_ACCOUNT: ci-placeholder
+          SNOWFLAKE_PRIVATE_KEY_PATH: /tmp/ci_key.p8
+        run: |
+          openssl genrsa 2048 | openssl pkcs8 -topk8 -inform PEM -out /tmp/ci_key.p8 -nocrypt
+          dbt parse
