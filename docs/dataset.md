@@ -69,3 +69,8 @@ Raw files are NOT stored in this repo. They live outside git and are linked at d
 - Main sleeps per participant range from 8 (p12) to 150 (p01 and p06). p12 and p13 have no resting heart rate file. p13 has only 81 participant-days.
 - Median daily heart rate coverage by participant ranges from 0.34 (p12) to 0.68 (p08).
 - 2026-11-30: Of the 107 participant-days with no heart rate readings, 103 have a resting heart rate row that is a placeholder (0.0), 1 has a real resting heart rate value and 3 have no resting heart rate row. Of the 145 placeholder resting heart rate rows in total, 42 fall on days that do have heart rate readings, so a placeholder does not always mean nothing was recorded. The cause of the empty days is not documented.
+
+## Daily metrics findings (checked 2026-11-30 on daily_participant_metrics)
+- 2,288 participant-days. 1,725 have usable load (zone coverage at least 0.8, an adjustable choice) and 1,432 have a readiness-style score, from 14 participants. p12 and p13 have none because they have no resting heart rate file.
+- readiness_style_score runs from 5 to 94.4 with a median of 51.1 and no values at the 0 or 100 limits. A median near 50 follows from the design (each score is a deviation from the person's own baseline). The weights are placeholders and the score is not validated.
+- Median daily load_points per participant ranges from 17 (p16) to 288 (p10). Load is only comparable within one person. The cause of the spread is not investigated.
